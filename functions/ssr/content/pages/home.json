@@ -1,63 +1,97 @@
 {
-  "metaTitle": "",
-  "metaDescription": "",
+  "metaTitle": "Circuito — eletro, áudio e informática com voltagem e garantia na frente",
+  "metaDescription": "Ficha técnica comparável, voltagem declarada em cada anúncio e assistência autorizada informada antes da compra. 10% à vista no Pix ou 12x sem juros.",
   "hero": {
     "autoplay": 9000,
     "slides": [
       {
         "startsAt": "",
         "endsAt": "",
-        "img": "/img/uploads/rect89.webp",
-        "alt": "Headset banner",
-        "mobileImg": "/img/uploads/headphone.webp",
-        "href": "/headset",
-        "title": "20% off on first purchase",
-        "subtitle": "At demoStore you can shop the best tech of 2023. Enjoy and get 10% off on your first purchase!",
-        "buttonLink": "/",
-        "buttonText": "See"
+        "img": "/img/uploads/hero-ficha-desk.jpg",
+        "mobileImg": "/img/uploads/hero-ficha-mob.jpg",
+        "alt": "Close de uma placa de circuito eletrônico com seus componentes",
+        "href": "",
+        "title": "Especificação comparável, não descrição copiada",
+        "subtitle": "Ficha técnica no mesmo padrão para todo o catálogo — dá para colocar dois modelos lado a lado e ver a diferença.",
+        "buttonLink": "/s/ofertas",
+        "buttonText": "Ver ofertas"
       },
       {
         "startsAt": "",
         "endsAt": "",
-        "img": "/img/uploads/rect859.png",
-        "alt": "",
-        "mobileImg": "",
+        "img": "/img/uploads/hero-assistencia-desk.jpg",
+        "mobileImg": "/img/uploads/hero-assistencia-mob.jpg",
+        "alt": "Técnico reparando uma placa sob lupa em bancada de assistência",
         "href": "",
-        "title": "",
-        "subtitle": "",
-        "buttonLink": "",
-        "buttonText": ""
+        "title": "Quando queima, alguém atende",
+        "subtitle": "Rede de assistência autorizada informada antes da compra — com endereço, não com formulário.",
+        "buttonLink": "/p/garantia",
+        "buttonText": "Como funciona a garantia"
       }
     ]
   },
   "sections": [
     {
       "type": "product-shelf",
-      "collectionIdAndInfo": null,
-      "sort": "-price_discount,-sales",
-      "title": "",
+      "collectionIdAndInfo": "6a6cef4e4043b535fb404935:categories:Áudio:/audio",
+      "sort": "-sales",
+      "title": "Os mais vendidos",
       "isHeadless": false,
       "isShuffle": false,
       "limit": 12,
       "page": 1
     },
     {
+      "type": "c:cruzamento-filtros"
+    },
+    {
+      "type": "c:nicho-eletronicos"
+    },
+    {
       "type": "banners-grid",
       "banners": [
         {
-          "img": "/img/uploads/rect8589.png",
-          "href": ""
+          "img": "/img/uploads/banner-audio.jpg",
+          "alt": "Detalhe do alto-falante de uma caixa acústica preta",
+          "href": "/s/audio",
+          "title": "Áudio",
+          "subtitle": "Caixas, amplificadores e fones"
         },
         {
-          "img": "/img/uploads/passion.webp",
-          "href": ""
+          "img": "/img/uploads/banner-componentes.jpg",
+          "alt": "Close de um chipset em placa-mãe",
+          "href": "/s/informatica",
+          "title": "Informática",
+          "subtitle": "Componentes e periféricos"
         },
         {
-          "img": "/img/uploads/rect89.webp",
-          "href": "",
-          "mobileImg": "/img/uploads/headphone.webp"
+          "img": "/img/uploads/banner-instalacao.jpg",
+          "alt": "Conectores elétricos coloridos organizados",
+          "href": "/p/voltagem",
+          "title": "Instalação e voltagem",
+          "subtitle": "127V, 220V e bivolt sem surpresa"
         }
       ]
+    },
+    {
+      "type": "product-shelf",
+      "collectionIdAndInfo": "6a6cef514043b535fb404957:categories:Informática:/informatica",
+      "sort": "-_id",
+      "title": "Lançamentos",
+      "isHeadless": false,
+      "isShuffle": false,
+      "limit": 8,
+      "page": 1
+    },
+    {
+      "type": "product-shelf",
+      "collectionIdAndInfo": "6a6cef4e4043b535fb404935:categories:Áudio:/audio",
+      "sort": "-price_discount",
+      "title": "Melhor preço à vista",
+      "isHeadless": false,
+      "isShuffle": false,
+      "limit": 8,
+      "page": 1
     }
   ]
 }

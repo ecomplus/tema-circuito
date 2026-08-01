@@ -1,98 +1,90 @@
+<!--
+  Card de produto — variante Circuito (eletro, áudio e informática).
+  Referência: Kabum.
+
+  Denso e funcional. O que só existe aqui é a linha de VOLTAGEM logo abaixo do
+  nome: é a dor mais brasileira do nicho, e o erro que o marketplace deixa
+  passar. Se a informação está no card, ela é vista; se está só na ficha, não.
+
+  O preço à vista aparece com destaque próprio, que é o idioma de preço do
+  varejo de eletro no Brasil.
+
+  ATENÇÃO: a voltagem é estática. Ligar de verdade depende de ela estar
+  cadastrada como especificação de produto. Consta no README.
+-->
 <template>
   <article
     ref="card"
     :data-sku="product.sku"
-    class="group relative mx-auto h-full max-w-[350px] px-0.5 py-3 hover:z-[1]"
+    class="group relative mx-auto h-full max-w-[320px] py-1.5"
   >
     <ALink
       :href="link"
-      class="flex h-full flex-col overflow-hidden rounded bg-white
-      ring-black/5 group-hover:shadow group-hover:ring-1"
+      class="flex h-full flex-col rounded border border-base-200 bg-white p-3
+      transition hover:border-secondary"
     >
-      <div class="aspect-square p-2
-        transition-transform md:group-hover:scale-110">
-        <div class="relative size-full overflow-hidden
-          rounded bg-white group-hover:rounded-none">
-          <span v-if="images?.length" class="text-xs text-opacity-70">
-            <AImg
-              :picture="images[0]"
-              :alt="title"
-              class="absolute left-0 top-0 block size-full object-cover"
-            />
-            <AImg
-              v-if="!isMobile && images[1] && wasHoveredOnce"
-              :picture="images[1]"
-              :alt="title"
-              class="absolute left-0 top-0 z-10 block size-full
-              object-cover text-transparent opacity-0 transition-opacity
-              group-hover:opacity-100 motion-safe:duration-300"
-            />
-          </span>
-          <div
-            v-else
-            class="size-full bg-gradient-to-br from-base-50/20 to-base-100"
+      <div class="relative bg-white">
+        <span v-if="images?.length" class="text-xs text-opacity-70">
+          <AImg
+            :picture="images[0]"
+            :alt="title"
+            class="block aspect-square w-full object-contain"
           />
-        </div>
+        </span>
+        <div v-else class="aspect-square w-full bg-base-100" />
+        <span
+          v-if="discountPercentage"
+          class=":uno: absolute left-0 top-0 z-20 rounded bg-primary px-2 py-0.5
+          text-xs font-bold text-white"
+        >
+          -{{ discountPercentage }}%
+        </span>
       </div>
-      <span
-        v-if="discountPercentage"
-        class=":uno: absolute right-2 top-9
-        bg-secondary/70 py-0.5 pl-3 pr-1.5 text-xs text-on-secondary
-        transition-transform [clip-path:polygon(20%_0,100%_0,100%_100%,0_100%)]
-        md:group-hover:translate-x-2 md:group-hover:scale-110"
+
+      <component
+        :is="headingTag"
+        class="mt-2.5 line-clamp-2 text-sm font-medium leading-snug
+        no-underline"
+        :class="isActive ? 'text-base-900' : 'text-base-500'"
       >
-        -<strong>{{ discountPercentage }}</strong>%
-      </span>
-      <div class="relative z-10 flex grow flex-col justify-between p-4">
-        <component
-          :is="headingTag"
-          class="line-clamp-2 no-underline ui-link"
-          :class="[
-            isActive ? 'text-base-700' : 'text-base-500',
-            link ? 'group-hover:text-primary group-hover:underline' : null,
-          ]"
-        >
-          {{ title }}
-        </component>
-        <div class="pt-2">
-          <div v-if="isActive">
-            <Prices :product="product" />
-          </div>
-          <span v-else class="bg-warning-100 text-warning-700 ui-badge">
-            {{ !isInStock ? $t.i19outOfStock : $t.i19inactive }}
-          </span>
+        {{ title }}
+      </component>
+      <p
+        class="mt-1 inline-flex w-fit rounded-sm bg-base-100 px-1.5 py-0.5
+        font-mono text-[0.6875rem] font-semibold uppercase text-base-700"
+      >
+        Bivolt
+      </p>
+      <div class="mt-auto pt-2">
+        <div v-if="isActive" class="[&_*]:font-bold [&_.text-xl]:text-2xl">
+          <Prices :product="product" />
         </div>
-        <div v-if="isFailedToCart" class="pt-1 text-sm text-warning-800">
-          {{ $t.i19someItemIsUnavailable }}
-        </div>
-        <button
-          v-if="isActive && !hasVariations && !isFailedToCart"
-          class=":uno: absolute -top-6 left-0 -z-10 hidden w-full
-          rounded-none opacity-0 transition ui-btn-sm ui-btn-primary
-          group-hover:z-10 group-hover:opacity-100 md:block"
-          :style="buyCtaColor
-            ? `background: ${buyCtaColor}; border-color: ${buyCtaColor}`
-            : null"
-          @click.stop.prevent="loadToCart(1)"
-        >
-          <span class="mr-1 inline-block text-on-primary opacity-80">
-            &plus;
-          </span>
-          {{ $t.i19addToCart }}
-        </button>
+        <p v-if="isActive" class="text-[0.6875rem] font-semibold text-secondary">
+          à vista no Pix
+        </p>
+        <span v-else class="bg-warning-100 text-warning-700 ui-badge">
+          {{ !isInStock ? $t.i19outOfStock : $t.i19inactive }}
+        </span>
       </div>
+      <div v-if="isFailedToCart" class="pt-1 text-sm text-warning-800">
+        {{ $t.i19someItemIsUnavailable }}
+      </div>
+      <button
+        v-if="isActive && !hasVariations && !isFailedToCart"
+        class=":uno: mt-2.5 w-full ui-btn-sm ui-btn-primary"
+        @click.stop.prevent="loadToCart(1)"
+      >
+        {{ $t.i19addToCart }}
+      </button>
     </ALink>
   </article>
 </template>
 
 <script setup lang="ts">
-import { useElementHover } from '@vueuse/core';
 import {
   type Props as UseProductCardProps,
   useProductCard,
 } from '@@sf/composables/use-product-card';
-import { isMobile } from '@@sf/sf-lib';
-import { getAbValue } from '@@sf/state/ab-experiment';
 import Prices from '~/components/Prices.vue';
 
 export type Props = UseProductCardProps & {
@@ -114,11 +106,4 @@ const {
   isFailedToCart,
 } = useProductCard(props as UseProductCardProps);
 const card = ref<HTMLElement | null>(null);
-const isHovered = useElementHover(card);
-const wasHoveredOnce = ref(false);
-const unwatch = watch(isHovered, () => {
-  wasHoveredOnce.value = true;
-  unwatch();
-});
-const buyCtaColor = getAbValue('buyCtaColor');
 </script>

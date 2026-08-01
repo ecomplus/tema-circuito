@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Circuito">
+  <rect width="64" height="64" rx="14" fill="#9e2a2b" />
+  <g stroke="#f8f8f9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M14 44h10l9-12h11l6 8" />
+    <path d="M14 22h13" />
+  </g>
+  <g fill="#00b8d4">
+    <circle cx="27" cy="22" r="4.5" />
+    <circle cx="50" cy="40" r="4.5" />
+  </g>
+</svg>

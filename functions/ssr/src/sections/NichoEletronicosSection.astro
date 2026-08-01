@@ -1,0 +1,166 @@
+---
+/*
+ * Seção de vitrine específica do nicho de eletro, áudio e informática.
+ *
+ * Este nicho ainda NÃO tem marca em `www.e-com.plus/src/config/brands.ts` nem
+ * página de segmento — a copy é proposta, não portada. A base são as lojas do
+ * setor que já rodam na plataforma: Aolar (eletroeletrônicos e refrigeração),
+ * Eletrogel (refrigeração, 45 anos), Netfiltros (purificação de água),
+ * iSensat (receptores de TV), Quality Áudio (áudio high end) e eFacini.
+ *
+ * ================== A RESSALVA COMERCIAL ==================
+ *
+ * É a categoria mais dominada por marketplace e pelos grandes do varejo.
+ * Margem apertada e disputa de preço direta. Uma loja independente NÃO ganha
+ * aqui por preço — ganha por três coisas que o marketplace faz mal, e é
+ * exatamente sobre elas que esta seção foi construída:
+ *
+ *   1. Voltagem. É a dor mais brasileira do nicho: comprar 220V para uma casa
+ *      110V é prejuízo imediato, e é o erro que o marketplace mais deixa
+ *      passar. Declarar antes do carrinho é diferencial real.
+ *   2. Assistência autorizada. Quando queima, o marketplace some. Loja com
+ *      rede de assistência resolve — e isso vale mais que 5% de desconto.
+ *   3. Ficha técnica comparável. Especificação lado a lado, no mesmo padrão,
+ *      em vez de descrição copiada do fabricante.
+ *
+ * ==========================================================
+ *
+ * NOTA SOBRE AS FOTOS: foto de eletrodoméstico real quase sempre traz logo de
+ * terceiro legível (foram descartadas imagens com Miele, Bosch, Zanussi,
+ * Panasonic e ThinkPad visíveis). Por isso o catálogo é representado por
+ * componente e bancada de serviço, e não por produto de vitrine. Ver README.
+ *
+ * Registrada como `c:nicho-eletronicos` em `_Sections.astro` porque o UnoCSS
+ * só varre `src/**`.
+ *
+ * ATENÇÃO: o comparador e o seletor de voltagem são maquete estática.
+ */
+export type Props = { cmsPreview?: Record<string, unknown> };
+
+/* Amostra ilustrativa de ficha comparável. Substituir pelo cadastro real. */
+const comparativo = [
+  { spec: 'Voltagem', a: '127 V', b: 'Bivolt automático' },
+  { spec: 'Consumo', a: '38 kWh/mês', b: '31 kWh/mês' },
+  { spec: 'Selo Procel', a: 'B', b: 'A' },
+  { spec: 'Ruído', a: '42 dB', b: '38 dB' },
+  { spec: 'Garantia', a: '12 meses', b: '24 meses' },
+];
+
+const garantias = [
+  {
+    title: 'Assistência autorizada, não sorte',
+    text: 'Quando queima, o marketplace some. Aqui o produto tem rede de '
+      + 'assistência informada antes da compra — com endereço, não com um '
+      + 'formulário.',
+  },
+  {
+    title: 'Garantia legal + garantia do fabricante',
+    text: 'Os 90 dias do Código de Defesa do Consumidor valem sempre, e são '
+      + 'somados ao prazo do fabricante. As duas datas aparecem no pedido.',
+  },
+  {
+    title: 'Nota fiscal e número de série',
+    text: 'Guardados no seu histórico. Na hora do conserto ninguém vai pedir '
+      + 'que você ache um papel de dois anos atrás.',
+  },
+];
+---
+
+<section class="ui-section">
+  <div class="mx-auto max-w-screen-xl px-4">
+
+    <div class="mb-12 rounded border-2 border-secondary bg-base-50 p-6 md:p-8">
+      <p class="mb-2 text-sm font-semibold uppercase tracking-widest text-primary">
+        Antes de tudo
+      </p>
+      <h2 class="text-2xl font-bold text-base-900 md:text-3xl">
+        110V ou 220V? A gente pergunta antes, não depois.
+      </h2>
+      <p class="mt-3 max-w-2xl text-base-700">
+        Comprar a voltagem errada é o prejuízo mais comum e mais evitável do
+        setor. Todo anúncio traz a voltagem declarada, e o que é bivolt vem
+        marcado como bivolt — não escondido na descrição do fabricante.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <span
+          class="inline-block rounded border border-base-300 bg-white px-5 py-2.5
+          font-mono text-sm font-semibold text-base-900"
+        >127 V</span>
+        <span
+          class="inline-block rounded border border-base-300 bg-white px-5 py-2.5
+          font-mono text-sm font-semibold text-base-900"
+        >220 V</span>
+        <span
+          class="inline-block rounded border border-secondary bg-white px-5 py-2.5
+          font-mono text-sm font-semibold text-primary"
+        >Bivolt</span>
+      </div>
+      <p class="mt-5 text-xs text-base-500">
+        Demonstração de vitrine: o seletor acima ainda não filtra o catálogo.
+      </p>
+    </div>
+
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-base-900">Ficha técnica no mesmo padrão</h3>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-base-700">
+        Descrição copiada do fabricante não se compara com nada. Aqui a
+        especificação é normalizada — dá para colocar dois produtos lado a lado
+        e a diferença aparece.
+      </p>
+      <div class="mt-6 overflow-x-auto">
+        <table class="w-full min-w-[520px] text-left text-sm">
+          <thead>
+            <tr class="border-b border-base-300 text-xs uppercase tracking-wider text-base-600">
+              <th class="py-2 pr-4 font-semibold">Especificação</th>
+              <th class="py-2 pr-4 font-semibold">Modelo A</th>
+              <th class="py-2 font-semibold">Modelo B</th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparativo.map(({ spec, a, b }) => (
+              <tr class="border-b border-base-200">
+                <td class="py-2 pr-4 font-semibold text-base-900">{spec}</td>
+                <td class="py-2 pr-4 font-mono text-base-700">{a}</td>
+                <td class="py-2 font-mono font-semibold text-primary">{b}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-xs text-base-500">
+        Demonstração de vitrine: os valores são ilustrativos e não vêm do
+        cadastro de produto.
+      </p>
+    </div>
+
+    <div class="mb-12 grid gap-6 md:grid-cols-3">
+      {garantias.map(({ title, text }) => (
+        <div class="rounded border border-base-200 p-6">
+          <h3 class="font-semibold text-base-900">{title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-base-700">{text}</p>
+        </div>
+      ))}
+    </div>
+
+    <div
+      class="flex flex-col gap-6 rounded bg-primary p-8 text-white md:flex-row
+      md:items-center md:justify-between"
+    >
+      <div class="max-w-xl">
+        <h3 class="text-xl font-bold md:text-2xl">
+          O preço à vista é o preço de verdade
+        </h3>
+        <p class="mt-2 text-white/90">
+          10% no Pix, ou 12x sem juros se preferir parcelar. Sem preço inflado
+          para simular desconto — a conta é a mesma dos dois lados.
+        </p>
+      </div>
+      <a
+        href="/s/ofertas"
+        class="inline-block shrink-0 rounded bg-secondary px-6 py-3 text-center
+        font-semibold text-base-900 transition hover:bg-white"
+      >Ver ofertas</a>
+    </div>
+
+  </div>
+</section>

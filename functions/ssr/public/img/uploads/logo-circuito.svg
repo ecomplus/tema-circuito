@@ -1,0 +1,24 @@
+<!--
+  Wordmark placeholder da variante "Circuito" (eletrônicos) — FONTE EDITÁVEL.
+  A loja serve o PNG gerado daqui: o `Picture` do storefront passa a imagem
+  pelo serviço de imagem do Astro, que rejeita `svg+xml`.
+
+  Regerar após editar:
+    node /tmp/rasterize.mjs <caminho-do-sharp> logo-circuito.svg logo-circuito.png 600
+
+  Fontes são as instaladas no ambiente que rasteriza (DejaVu/Ubuntu).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 72" width="300" height="72" role="img" aria-label="Circuito">
+  <!-- trilha de circuito com nós -->
+  <g stroke="#9e2a2b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M14 46h10l8-10h10l6 8h6" />
+    <path d="M14 26h14" />
+  </g>
+  <g fill="#00b8d4">
+    <circle cx="28" cy="26" r="3.5" />
+    <circle cx="54" cy="44" r="3.5" />
+  </g>
+  <circle cx="14" cy="46" r="3" fill="#9e2a2b" />
+  <text x="70" y="42" font-family="Ubuntu Sans, DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#22262b" letter-spacing="0.5">CIRCUITO</text>
+  <text x="71" y="58" font-family="DejaVu Sans, system-ui, sans-serif" font-size="8" fill="#5c636c" letter-spacing="2">ELETRO, ÁUDIO E INFORMÁTICA</text>
+</svg>
