@@ -9,7 +9,7 @@
   >
     <div class="mx-auto flex w-screen grid-flow-col
       grid-cols-3 items-center justify-between px-1 sm:pl-2 sm:pr-2.5 md:grid
-      lg:w-[calc(100vw-1rem)] lg:auto-cols-max lg:grid-cols-none lg:px-1
+      lg:!flex lg:w-[calc(100vw-1rem)] lg:px-1
       xl:max-w-[82rem] 2xl:max-w-[85rem]">
       <div class="basis-1/4 lg:hidden">
         <button
@@ -25,49 +25,57 @@
         </button>
       </div>
       <slot name="logo" />
-      <ShopHeaderMenu
-        v-if="!isMobile"
-        v-bind="{ inlineMenuTrees }"
-        class="hidden lg:block"
-      />
+
+      <!--
+        BUSCA PROTAGONISTA — arquétipo dos nichos de catálogo técnico.
+
+        No starter a busca é um ícone que abre um campo flutuante: economiza
+        espaço, e faz sentido em loja que se navega por vitrine. Aqui é o
+        contrário. Quem compra eletrônico sabe que quer "monitor 27 144hz"
+        e digita — obrigar um clique para revelar o campo põe atrito na
+        ação principal.
+
+        Por isso o campo fica SEMPRE aberto e ocupa o centro do header, com o
+        botão de busca sólido ao lado. O menu de categorias desce para uma
+        barra própria (ver abaixo), o que também acomoda melhor um catálogo
+        com árvore de três níveis.
+      -->
+      <form
+        action="/s"
+        method="get"
+        class="relative mx-4 hidden min-w-0 max-w-2xl flex-1 items-stretch lg:flex"
+      >
+        <label for="HeaderSearch" class="sr-only">
+          {{ $t.i19searchProducts }}
+        </label>
+        <input
+          ref="searchInput"
+          type="search"
+          id="HeaderSearch"
+          name="q"
+          v-model.trim="searchTerm"
+          class="w-full rounded-l-sm border border-base-300 bg-white
+          px-4 py-2.5 text-base ring-0 placeholder:text-base-400
+          focus:border-base-900"
+          :placeholder="`${$t.i19searchProducts} — modelo, marca, voltagem...`"
+          @focus="isSearchOpen = true"
+        />
+        <button
+          type="submit"
+          :aria-label="$t.i19searchProducts"
+          class="shrink-0 rounded-r-sm bg-base-900 px-5 text-white
+          transition hover:bg-primary"
+        >
+          <i class="size-6 i-magnifying-glass"></i>
+        </button>
+      </form>
+
       <div class="flex basis-1/4
         items-center justify-end gap-3 px-2 text-base-800 lg:gap-4">
-        <form action="/s" method="get" class="relative">
-          <label for="HeaderSearch" class="sr-only">
-            {{ $t.i19searchProducts }}
-          </label>
-          <Fade>
-            <div
-              v-show="isSearchOpen"
-              class="absolute -right-0.5 -top-2.5 flex items-stretch"
-            >
-              <div class="hidden w-12 bg-gradient-to-r from-transparent
-                to-white sm:block"></div>
-              <input
-                ref="searchInput"
-                type="search"
-                id="HeaderSearch"
-                name="q"
-                v-model.trim="searchTerm"
-                class="border-1 w-72 max-w-md
-                border-primary/20 bg-gradient-to-r from-white to-primary-50
-                py-3 pl-5 pr-12 text-base ring-0 md:w-screen"
-                :placeholder="`${$t.i19searchProducts} ...`"
-              />
-            </div>
-          </Fade>
-          <button
-            type="submit"
-            :aria-label="$t.i19searchProducts"
-            @click="toggleSearch"
-          >
-            <i
-              class="size-7 i-magnifying-glass
-              hover:scale-110 hover:text-primary active:scale-125"
-              :class="isSearchOpen && 'text-primary-600 -translate-x-2'"
-            ></i>
-          </button>
-        </form>
+        <!-- No mobile a busca vira ícone: não cabe campo aberto. -->
+        <a href="/s" :aria-label="$t.i19searchProducts" class="lg:hidden">
+          <i class="size-7 i-magnifying-glass hover:text-primary"></i>
+        </a>
         <Suspense>
           <AccountMenu v-if="!isMobile" class="hidden sm:block">
             <template #button="{ open }">
@@ -96,6 +104,31 @@
           </span>
         </a>
       </div>
+    </div>
+
+    <!--
+      Barra de categorias em faixa escura, separada do topo. Além de liberar o
+      centro para a busca, dá ao mega menu de três níveis uma borda de onde
+      descer — antes ele nascia no meio de uma linha cheia de ícones.
+
+      Some quando o header está sticky: ao rolar o catálogo o que importa é a
+      busca e o carrinho, não a árvore inteira.
+    -->
+    <div
+      v-if="!isMobile && inlineMenuTrees.length && !isSticky"
+      class="relative mt-3 hidden border-t border-base-800 bg-base-900 lg:block"
+    >
+      <ShopHeaderMenu
+        v-bind="{ inlineMenuTrees }"
+        class="mx-auto w-[calc(100vw-1rem)] px-1 xl:max-w-[82rem]
+        2xl:max-w-[85rem]
+        [&_.bg-white]:!text-base-700 [&_.bg-white_a]:!text-base-800 [&_.bg-white_h3]:!text-base-900
+        [&_h3]:py-2.5 [&_h3]:text-[0.8125rem] [&_h3]:font-semibold
+        [&_h3]:uppercase
+        [&_h3]:tracking-wide
+        [&_h3]:text-white
+        [&_ul]:gap-6"
+      />
     </div>
     <Drawer
       v-if="!isScreenLg"

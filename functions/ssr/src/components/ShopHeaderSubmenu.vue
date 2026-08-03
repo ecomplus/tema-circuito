@@ -33,7 +33,7 @@
       `top-3` passa a contar do topo do texto e o painel cobre os itens
       vizinhos do menu — foi exatamente o que aconteceu na primeira versão.
     -->
-    <div class="relative">
+    <div>
       <Transition
         enter-active-class="transition duration-150 ease-out"
         enter-from-class="opacity-0 -translate-y-1"
@@ -42,7 +42,7 @@
       >
         <div
           v-if="aberto"
-          class="absolute left-1/2 top-3 z-50 w-screen -translate-x-1/2 rounded-sm
+          class="absolute inset-x-0 top-full z-50 rounded-sm
           border border-base-200 bg-white px-6 py-4 text-base text-base-700 shadow-lg"
         :class="countMenuCols === 1 ? '!w-60'
           : countMenuCols === 2 ? 'max-w-sm'
