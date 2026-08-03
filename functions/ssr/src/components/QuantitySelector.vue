@@ -1,16 +1,25 @@
 <!--
   Seletor de quantidade do card de produto.
 
-  Envolve o componente do pacote só para (a) dar ícone aos controles, que vêm
-  sem conteúdo por padrão, e (b) encolher o input: o tamanho original é de
-  ficha de produto (h-12 w-14) e estoura a largura de um card de prateleira.
+  Envolve o componente do pacote para (a) dar ícone aos controles, que vêm sem
+  conteúdo por padrão, (b) encolher o input — o tamanho original é de ficha de
+  produto (h-12 w-14) e estoura a largura de um card de prateleira — e (c)
+  centralizar o ícone.
+
+  O (c) precisa de duas correções, e as duas vêm do pacote: o botão tem
+  `leading-12`, uma caixa de linha de 3rem dentro de um botão de 2.25rem, e o
+  preset de ícones aplica `margin-bottom: 0.22rem` em todo `i` para alinhar com
+  texto. Somados, empurravam o traço do "−" e do "+" para cima. Centralizar por
+  flex ignora a linha de base e resolve os dois de uma vez.
 -->
 <template>
   <SfQuantitySelector
     v-bind="props"
     v-model="model"
     class="shrink-0 rounded-md border border-base-200
-    [&_button]:size-9 [&_input]:size-9 [&_input]:text-sm"
+    [&_button]:flex [&_button]:size-9 [&_button]:items-center
+    [&_button]:justify-center [&_button]:leading-none
+    [&_button_i]:m-0 [&_input]:size-9 [&_input]:text-sm"
   >
     <template #minus>
       <i class="text-base i-minus"></i>
