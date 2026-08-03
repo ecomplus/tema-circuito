@@ -81,10 +81,7 @@
           {{ $t.i19someItemIsUnavailable }}
         </div>
         <div v-else class="flex items-center gap-2">
-          <QuantitySelector
-            v-if="!hideQuantitySelector"
-            v-model="quantityToAdd"
-          />
+          <QuantitySelector v-model="quantityToAdd" />
           <button
             class=":uno: w-full ui-btn-sm ui-btn-primary"
             @click.stop.prevent="loadToCart(quantityToAdd)"
@@ -107,12 +104,9 @@ import QuantitySelector from '~/components/QuantitySelector.vue';
 
 export type Props = UseProductCardProps & {
   headingTag?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
-  /* Vitrine estreita (sugestão no carrinho) não comporta o seletor. */
-  hideQuantitySelector?: boolean;
 }
 const props = withDefaults(defineProps<Props>(), {
   headingTag: 'h3',
-  hideQuantitySelector: false,
 });
 const {
   product,
