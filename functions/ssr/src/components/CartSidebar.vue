@@ -35,6 +35,10 @@
             bg-white p-2.5" />
         </li>
       </ul>
+      <CartSuggestedProducts
+        v-if="suggestedProductIds.length"
+        :ordered-product-ids="suggestedProductIds"
+      />
     </article>
     <footer class="border-t-2 border-base-900 px-5 py-4">
       <div class="flex items-baseline justify-between">
@@ -73,6 +77,8 @@ import { shoppingCart, totalItems } from "@@sf/state/shopping-cart";
 import CheckoutLink from "@@sf/components/CheckoutLink.vue";
 import Prices from "~/components/Prices.vue";
 import CartItem from "~/components/CartItem.vue";
+import CartSuggestedProducts from "~/components/CartSuggestedProducts.vue";
+import { suggestedProductIds } from "~/state/cart-suggested-products";
 
 const emit = defineEmits(["close"]);
 </script>
