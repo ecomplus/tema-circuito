@@ -13,7 +13,7 @@
         "href": "",
         "title": "Especificação comparável, não descrição copiada",
         "subtitle": "Ficha técnica no mesmo padrão para todo o catálogo — dá para colocar dois modelos lado a lado e ver a diferença.",
-        "buttonLink": "/s/ofertas",
+        "buttonLink": "/s",
         "buttonText": "Ver ofertas"
       },
       {
@@ -27,6 +27,30 @@
         "subtitle": "Rede de assistência autorizada informada antes da compra — com endereço, não com formulário.",
         "buttonLink": "/p/garantia",
         "buttonText": "Como funciona a garantia"
+      },
+      {
+        "startsAt": "",
+        "endsAt": "",
+        "img": "/img/uploads/banner-audio.jpg",
+        "mobileImg": "",
+        "alt": "Close de um alto-falante sobre fundo escuro",
+        "href": "",
+        "title": "Áudio: da caixa de estante ao monitor de estúdio",
+        "subtitle": "",
+        "buttonLink": "/audio",
+        "buttonText": "Conferir"
+      },
+      {
+        "startsAt": "",
+        "endsAt": "",
+        "img": "/img/uploads/banner-componentes.jpg",
+        "mobileImg": "",
+        "alt": "Placa-mãe de computador em preto e branco",
+        "href": "",
+        "title": "Componentes com compatibilidade declarada",
+        "subtitle": "",
+        "buttonLink": "/informatica",
+        "buttonText": "Conferir"
       }
     ]
   },

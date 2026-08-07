@@ -2,10 +2,28 @@
  * Design system da variante Circuito (eletro, áudio e informática).
  * Referência de mercado: Kabum — denso, preço à vista em destaque, tom tech.
  *
+ * ── ESTA É A ÚNICA LOJA EM FUNDO ESCURO ──────────────────────────────────
+ * Não é preferência estética: é o código do nicho. Kabum, Pichau e Terabyte
+ * são escuras, e enquanto esta variante era clara ela ficava indistinguível da
+ * Bitola — mesmo arquétipo de header, mesma densidade, display condensada em
+ * caixa alta nas duas.
+ *
+ * A inversão de verdade acontece em `tailwind.config.js`, que vira a rampa
+ * `base` de ponta-cabeça (`base-50` = superfície mais escura, `base-900` =
+ * texto mais claro). Como o pacote `@cloudcommerce/storefront` nunca escreve
+ * `bg-white` e sempre passa por `theme('colors.base.*')`, aquilo sozinho já
+ * acerta formulário, prosa, borda e texto secundário do pacote inteiro.
+ *
+ * Aqui ficam só as três coisas que a rampa não alcança:
+ *   1. `--c-background`, que o pacote fixa em `#fff`;
+ *   2. `color-scheme`, para o cromo nativo (scrollbar, autofill) acompanhar;
+ *   3. o `bg-white` dos componentes COPIADOS do starter para `src/components/`
+ *      (SearchModal, ShopSidenav, AccountMenu, CartItem, LoginForm…), que são
+ *      ~20 arquivos e não vale caçar um a um.
+ *
  * O `.ui-title` do starter é `font-black italic`; aqui é uma display tech em
  * CAIXA ALTA (Rajdhani), corpo em grotesca neutra de leitura densa (IBM Plex
- * Sans). Canto discreto, botão sólido. É a variante com mais informação por
- * área depois da Bitola.
+ * Sans). Canto discreto, botão sólido.
  *
  * ATENÇÃO — `customCode.css` do CMS não funciona hoje (o `<style>` do
  * `Base.astro` no pacote não interpola a expressão). Fontes definidas aqui.
@@ -14,6 +32,19 @@
 :root {
   --custom-font-sans: 'IBM Plex Sans';
   --font-brand: 'Rajdhani', 'IBM Plex Sans', sans-serif;
+}
+
+/*
+ * `html:root` em vez de `:root` de propósito. Este arquivo é importado ANTES
+ * de `uno.css` em `layouts/Base.astro`, então o `:root { --c-background: #fff;
+ * color-scheme: light }` do `assets/base.css` do pacote viria depois e
+ * ganharia no desempate por ordem. A especificidade a mais tira a dúvida.
+ */
+html:root {
+  --c-background: #0b0f16;
+  color-scheme: dark;
+  /* Usada pelas faixas que precisam recuar do fundo da página sem virar card. */
+  --c-surface-sunken: #070a10;
 }
 
 html { scroll-behavior: smooth; }
@@ -31,6 +62,20 @@ a, button, button > *, [role=button], [role=button] > * {
     opacity var(--transition), transform var(--transition-fast);
 }
 
+/*
+ * Rede de segurança do tema escuro. `[class*=bg-white]` também pega
+ * `bg-white/80` e `hover:bg-white`, que são classes distintas para o UnoCSS.
+ * `html` na frente garante a vitória sobre o utilitário gerado, que vem depois
+ * no bundle.
+ *
+ * Não afeta `.ui-btn-contrast`: ali o `bg-white` entra por `@apply`, e o que
+ * chega no HTML é a classe `ui-btn-contrast` — o seletor não casa. É o que
+ * mantém possível ter um botão realmente branco sobre a foto do hero.
+ */
+html [class*=bg-white] {
+  background-color: theme('colors.base.100');
+}
+
 .ui-link {
   @apply font-medium text-primary underline underline-offset-4
   hover:text-primary-bold active:text-primary-subtle;
@@ -46,14 +91,15 @@ a, button, button > *, [role=button], [role=button] > * {
 .ui-btn-primary { @apply primary border-primary hover:primary-bold ring-primary/30; }
 /* Ciano como ação secundária: casa com a luz azul das fotos de placa. */
 .ui-btn-secondary {
-  @apply bg-secondary text-base-900 border-secondary
-  hover:bg-secondary-600 ring-secondary/30;
+  @apply bg-secondary text-base-50 border-secondary
+  hover:bg-secondary-400 ring-secondary/30;
 }
+/* Único branco de verdade que sobra no tema — ver a nota da rede de segurança. */
 .ui-btn-contrast {
-  @apply bg-white text-primary hover:bg-primary-100 ring-white/30 shadow-none;
+  @apply bg-white text-base-50 hover:bg-base-800 ring-white/30 shadow-none;
 }
 .ui-btn-danger {
-  @apply bg-danger-50 text-danger-700 border-danger-100
+  @apply bg-danger-900 text-danger-200 border-danger-800
   hover:bg-danger-600 hover:text-white hover:border-danger-600 ring-danger-600/30;
 }
 
@@ -61,19 +107,30 @@ a, button, button > *, [role=button], [role=button] > * {
   @apply font-brand font-bold not-italic uppercase;
 }
 .ui-title {
-  @apply text-3xl xl:text-5xl leading-[1] tracking-[0.01em] text-balance;
+  @apply text-3xl xl:text-5xl leading-[1] tracking-[0.01em] text-balance
+  text-base-900;
+}
+
+/*
+ * Preço é o herói deste nicho. Numeral tabular para que a coluna de preços de
+ * uma vitrine alinhe na vírgula em vez de dançar — a Bitola não tem isso
+ * porque lá o herói é a especificação, não o valor.
+ */
+.ui-price-figure {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
 }
 
 [class*=ui-badge] {
   @apply text-center px-2 py-0.5 rounded text-xs font-bold
-  uppercase inline-block bg-secondary text-base-900;
+  uppercase inline-block bg-secondary text-base-50;
 }
 [class*=ui-badge-pill] { @apply text-sm leading-relaxed py-0 rounded-full; }
 .ui-badge-pill-sm { @apply text-xs min-w-[1rem] px-0.5; }
 .ui-badge-pill-lg { @apply text-lg min-w-[1.75rem] px-2; }
 
 .ui-alert {
-  @apply bg-warning-100 text-warning-800 border-warning-200
+  @apply bg-warning-900 text-warning-100 border-warning-800
   border text-base rounded px-4 py-3;
 }
 

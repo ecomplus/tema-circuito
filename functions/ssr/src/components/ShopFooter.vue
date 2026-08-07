@@ -7,12 +7,16 @@
   aparece sempre.
 -->
 <template>
-  <footer class="mt-auto w-screen border-t-2 border-secondary bg-base-900
-    pt-10 text-base-300">
+  <!-- `bg-base-50` é a superfície MAIS ESCURA aqui: a rampa `base` está
+       invertida (ver tailwind.config.js). Era `bg-base-900`. -->
+  <footer class="mt-auto w-screen border-t-2 border-secondary bg-base-50
+    pt-10 text-base-600">
     <div class="ui-section">
       <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <div class="[&_img]:max-w-[160px] [&_img]:brightness-0 [&_img]:invert">
+          <!-- Sem `brightness-0 invert`: o logo já é autorado para fundo
+               escuro. Ver a nota em `layouts/PageHeader.astro`. -->
+          <div class="[&_img]:max-w-[160px]">
             <slot name="logo" />
           </div>
           <p v-if="$settings.description" class="mt-3 text-xs leading-relaxed">
@@ -81,7 +85,7 @@
         </div>
       </div>
     </div>
-    <div class="mt-8 border-t border-base-800">
+    <div class="mt-8 border-t border-base-200">
       <FooterStamps :stamps="stamps" />
     </div>
   </footer>

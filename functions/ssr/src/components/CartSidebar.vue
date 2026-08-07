@@ -10,7 +10,8 @@
 -->
 <template>
   <aside class="flex h-screen flex-col bg-white">
-    <header class="flex items-center justify-between bg-base-900 px-5 py-4">
+    <!-- Rampa `base` invertida: `base-50` é o mais escuro. Era `bg-base-900`. -->
+    <header class="flex items-center justify-between bg-base-50 px-5 py-4">
       <span class="font-brand text-base font-bold uppercase text-white">
         {{ $t.i19myShoppingCart }}
       </span>
@@ -40,7 +41,7 @@
         :ordered-product-ids="suggestedProductIds"
       />
     </article>
-    <footer class="border-t-2 border-base-900 px-5 py-4">
+    <footer class="border-t-2 border-base-200 px-5 py-4">
       <div class="flex items-baseline justify-between">
         <span class="text-xs font-semibold uppercase tracking-wide
           text-base-500">

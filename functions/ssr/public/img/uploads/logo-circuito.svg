@@ -4,21 +4,36 @@
   pelo serviço de imagem do Astro, que rejeita `svg+xml`.
 
   Regerar após editar:
-    node /tmp/rasterize.mjs <caminho-do-sharp> logo-circuito.svg logo-circuito.png 600
+    cd .../public/img/uploads
+    node /home/vitorrgg/demo-catalog/scripts/rasterize.mjs \
+      /home/vitorrgg/store-circuito/functions/ssr \
+      logo-circuito.svg logo-circuito.png 1200
+
+  ── DESENHADO PARA FUNDO ESCURO ──────────────────────────────────────────
+  Esta é a única loja do conjunto em tema escuro, e o logo é autorado para
+  isso: texto claro, cores de marca nos tons vivos da paleta escura.
+
+  A alternativa que existia antes era manter o logo escuro e aplicar
+  `brightness-0 invert` no CSS do header e do rodapé. Funcionava para o texto
+  e DESTRUÍA a marca: os dois filtros somados achatam tudo para branco chapado,
+  então a trilha vermelha e os nós ciano — que são o desenho — sumiam. Por isso
+  os filtros foram removidos de `layouts/PageHeader.astro` e de
+  `components/ShopFooter.vue`. Se o logo voltar a ser escuro, os dois precisam
+  voltar juntos.
 
   Fontes são as instaladas no ambiente que rasteriza (DejaVu/Ubuntu).
 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 72" width="300" height="72" role="img" aria-label="Circuito">
   <!-- trilha de circuito com nós -->
-  <g stroke="#9e2a2b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <g stroke="#ff414d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
     <path d="M14 46h10l8-10h10l6 8h6" />
     <path d="M14 26h14" />
   </g>
-  <g fill="#00b8d4">
+  <g fill="#22d3ee">
     <circle cx="28" cy="26" r="3.5" />
     <circle cx="54" cy="44" r="3.5" />
   </g>
-  <circle cx="14" cy="46" r="3" fill="#9e2a2b" />
-  <text x="70" y="42" font-family="Ubuntu Sans, DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#22262b" letter-spacing="0.5">CIRCUITO</text>
-  <text x="71" y="58" font-family="DejaVu Sans, system-ui, sans-serif" font-size="8" fill="#5c636c" letter-spacing="2">ELETRO, ÁUDIO E INFORMÁTICA</text>
+  <circle cx="14" cy="46" r="3" fill="#ff414d" />
+  <text x="70" y="42" font-family="Ubuntu Sans, DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#f4f7fb" letter-spacing="0.5">CIRCUITO</text>
+  <text x="71" y="58" font-family="DejaVu Sans, system-ui, sans-serif" font-size="8" fill="#8996ab" letter-spacing="2">ELETRO, ÁUDIO E INFORMÁTICA</text>
 </svg>

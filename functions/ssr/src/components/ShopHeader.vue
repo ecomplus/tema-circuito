@@ -3,7 +3,7 @@
     ref="header"
     class="relative top-0 z-50 transition-colors"
     :class="[
-      isSticky && !isSidenavOpen ? 'bg-white/80' : 'bg-white',
+      isSticky && !isSidenavOpen ? 'bg-base-50/85' : 'bg-base-50',
       isSticky ? 'py-2 shadow backdrop-blur-md md:py-3' : 'py-3 sm:py-4 md:py-5',
     ]"
   >
@@ -39,6 +39,11 @@
         botão de busca sólido ao lado. O menu de categorias desce para uma
         barra própria (ver abaixo), o que também acomoda melhor um catálogo
         com árvore de três níveis.
+
+        A Bitola parte do mesmo arquétipo — é o certo para catálogo técnico nos
+        dois nichos. O que separa visualmente as duas lojas é o tema escuro e o
+        ciano: lá o botão de busca é grafite sólido sobre branco, aqui é o
+        acento da marca sobre grafite.
       -->
       <form
         action="/s"
@@ -54,17 +59,17 @@
           id="HeaderSearch"
           name="q"
           v-model.trim="searchTerm"
-          class="w-full rounded-l-sm border border-base-300 bg-white
-          px-4 py-2.5 text-base ring-0 placeholder:text-base-400
-          focus:border-base-900"
+          class="w-full rounded-l border border-base-300 bg-base-100
+          px-4 py-2.5 text-base text-base-900 ring-0 placeholder:text-base-500
+          focus:border-secondary"
           :placeholder="`${$t.i19searchProducts} — modelo, marca, voltagem...`"
           @focus="isSearchOpen = true"
         />
         <button
           type="submit"
           :aria-label="$t.i19searchProducts"
-          class="shrink-0 rounded-r-sm bg-base-900 px-5 text-white
-          transition hover:bg-primary"
+          class="shrink-0 rounded-r bg-secondary px-5 text-base-50
+          transition hover:bg-secondary-400"
         >
           <i class="size-6 i-magnifying-glass"></i>
         </button>
@@ -82,7 +87,7 @@
               <i
                 class="size-7 i-user-circle
                 hover:scale-110 hover:text-primary active:scale-125"
-                :class="open ? 'text-black scale-110' : null"
+                :class="open ? 'text-secondary scale-110' : null"
               ></i>
             </template>
           </AccountMenu>
@@ -107,26 +112,33 @@
     </div>
 
     <!--
-      Barra de categorias em faixa escura, separada do topo. Além de liberar o
-      centro para a busca, dá ao mega menu de três níveis uma borda de onde
-      descer — antes ele nascia no meio de uma linha cheia de ícones.
+      Barra de categorias, separada do topo. Além de liberar o centro para a
+      busca, dá ao mega menu de três níveis uma borda de onde descer — antes
+      ele nascia no meio de uma linha cheia de ícones.
 
       Some quando o header está sticky: ao rolar o catálogo o que importa é a
       busca e o carrinho, não a árvore inteira.
+
+      No tema claro esta faixa era `bg-base-900` (escura) contra um header
+      branco. Com a rampa invertida ela é `bg-base-100` — um degrau ACIMA do
+      `bg-base-50` do header, que no escuro é como se cria hierarquia: mais
+      claro = mais próximo. O painel do submenu deixou de precisar de exceção
+      de cor: ele herda `bg-white`, que `style.css` remapeia para a mesma
+      superfície, e por isso `text-base-*` já cai claro lá dentro.
     -->
     <div
       v-if="!isMobile && inlineMenuTrees.length && !isSticky"
-      class="relative mt-3 hidden border-t border-base-800 bg-base-900 lg:block"
+      class="relative mt-3 hidden border-t border-base-200 bg-base-100 lg:block"
     >
       <ShopHeaderMenu
         v-bind="{ inlineMenuTrees }"
         class="mx-auto w-[calc(100vw-1rem)] px-1 xl:max-w-[82rem]
         2xl:max-w-[85rem]
-        [&_.bg-white]:!text-base-700 [&_.bg-white_a]:!text-base-800 [&_.bg-white_h3]:!text-base-900
-        [&_h3]:py-2.5 [&_h3]:text-[0.8125rem] [&_h3]:font-semibold
+        [&_a:hover]:text-secondary [&_h3]:py-2.5 [&_h3]:text-[0.8125rem]
+        [&_h3]:font-semibold
         [&_h3]:uppercase
         [&_h3]:tracking-wide
-        [&_h3]:text-white
+        [&_h3]:text-base-900
         [&_ul]:gap-6"
       />
     </div>

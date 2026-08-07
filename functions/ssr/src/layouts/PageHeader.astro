@@ -13,6 +13,19 @@ const {
   shopHeader,
 } = await usePageHeader({ routeContext });
 const { getInlineClientJS } = await useSharedData({ field: 'categories' });
+
+/*
+  O logo NÃO leva filtro de inversão, e isso é deliberado.
+
+  A primeira tentativa foi manter a arte escura do tema claro e aplicar
+  `brightness-0 invert` aqui. Funcionava para o texto e destruía a marca: os
+  dois filtros somados achatam tudo para branco chapado, então a trilha
+  vermelha e os nós ciano do desenho sumiam.
+
+  O logo passou a ser autorado para fundo escuro em
+  `public/img/uploads/logo-circuito.svg`. Se um dia ele voltar a ser escuro, o
+  filtro precisa voltar aqui E em `components/ShopFooter.vue`.
+*/
 ---
 
 <slot name="pitch-bar">
@@ -31,7 +44,8 @@ const { getInlineClientJS } = await useSharedData({ field: 'categories' });
           widths={[480]}
           fetchpriority="high"
           loading="eager"
-          class="mx-auto max-w-[210px] hover:drop-shadow-sm"
+          class="mx-auto max-w-[210px]
+          hover:drop-shadow-[0_0_6px_theme(colors.secondary.DEFAULT)]"
         />
       </LogoHeading>
     </a>

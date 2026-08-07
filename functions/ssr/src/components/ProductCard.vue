@@ -24,11 +24,19 @@
     class="group relative mx-auto h-full max-w-[320px] py-1.5"
   >
     <div
-      class="flex h-full flex-col rounded border border-base-200 bg-white p-3
+      class="flex h-full flex-col rounded border border-base-200 bg-base-100 p-3
       transition hover:border-secondary"
     >
       <ALink :href="link" class="flex grow flex-col">
-        <div class="relative bg-white">
+        <!--
+          Chapa BRANCA atrás da foto, de propósito, e é a única do tema escuro.
+          Foto de produto de eletro é quase sempre recorte sobre fundo claro:
+          jogada direto no grafite, a peça fica com halo cinza nas bordas
+          antisserrilhadas. Não dá para escrever `bg-white`: `style.css` remapeia
+          qualquer classe que contenha esse nome para a superfície escura. Daí
+          `bg-base-950`, que na rampa invertida é o topo claro (#f4f7fb).
+        -->
+        <div class="relative rounded-sm bg-base-950">
           <span v-if="images?.length" class="text-xs text-opacity-70">
             <AImg
               :picture="images[0]"
@@ -55,13 +63,16 @@
           {{ title }}
         </component>
         <p
-          class="mt-1 inline-flex w-fit rounded-sm bg-base-100 px-1.5 py-0.5
-          font-mono text-[0.6875rem] font-semibold uppercase text-base-700"
+          class="mt-1 inline-flex w-fit rounded-sm bg-base-200 px-1.5 py-0.5
+          font-mono text-[0.6875rem] font-semibold uppercase text-base-800"
         >
           Bivolt
         </p>
         <div class="mt-auto pt-2">
-          <div v-if="isActive" class="[&_*]:font-bold [&_.text-xl]:text-2xl">
+          <div
+            v-if="isActive"
+            class="ui-price-figure [&_*]:font-bold [&_.text-xl]:text-2xl"
+          >
             <Prices :product="product" />
           </div>
           <p
@@ -70,7 +81,7 @@
           >
             à vista no Pix
           </p>
-          <span v-else class="bg-warning-100 text-warning-700 ui-badge">
+          <span v-else class="bg-warning-900 text-warning-200 ui-badge">
             {{ !isInStock ? $t.i19outOfStock : $t.i19inactive }}
           </span>
         </div>
